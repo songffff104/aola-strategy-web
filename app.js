@@ -249,6 +249,7 @@ function bindNavigation() {
 
 function bindActions() {
   $("#copyPacketBtn").addEventListener("click", () => copyText(buildDailyPacket()));
+  $("#copyWeeklyPromptBtn").addEventListener("click", () => copyText(buildWeeklyPrompt()));
   $("#exportBtn").addEventListener("click", () => copyText(JSON.stringify(data, null, 2)));
   $("#downloadBtn").addEventListener("click", downloadJson);
   $("#resetBtn").addEventListener("click", () => {
@@ -277,6 +278,14 @@ function bindActions() {
   $("#generateDraftBtn").addEventListener("click", generateDraft);
   $("#copyScriptBtn").addEventListener("click", () => copyText($("#draftOutput").value));
   $("#copyQaBtn").addEventListener("click", () => copyText(buildQaResult()));
+  $$("[data-weekly-status]").forEach((button) => {
+    button.addEventListener("click", () => {
+      project().weeklyStatus = button.dataset.weeklyStatus;
+      saveData();
+      renderWeekly();
+      showToast(`已标记：${button.dataset.weeklyStatus}`);
+    });
+  });
 }
 
 function renderAll() {
@@ -288,11 +297,46 @@ function renderAll() {
   renderProfile();
   renderLearnings();
   renderTopics("all");
+  renderWeekly();
   renderTopicSelect();
   renderScoreForm();
   renderQa();
   renderReview();
   $("#dailyPacket").value = buildDailyPacket();
+}
+
+function renderWeekly() {
+  const p = project();
+  const status = p.weeklyStatus || "待生成";
+  const statusPill = $("#weeklyStatusPill");
+  statusPill.textContent = status;
+  statusPill.className =
+    status === "已生成文案"
+      ? "status-pill"
+      : status === "已确认"
+        ? "status-pill amber"
+        : "status-pill red";
+
+  $("#weeklyProjectList").innerHTML = data.projects
+    .map((item) => {
+      const projectStatus = item.weeklyStatus || "待生成";
+      const tone =
+        projectStatus === "已生成文案" ? "" : projectStatus === "已确认" ? "amber" : "red";
+      return `<article class="weekly-project">
+        <div class="weekly-project-head">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${item.type} · ${item.stage}</p>
+          </div>
+          <span class="status-pill ${tone}">${projectStatus}</span>
+        </div>
+        <p><strong>本周目标：</strong>${item.goal}</p>
+        <p><strong>写作提醒：</strong>${item.voice}</p>
+      </article>`;
+    })
+    .join("");
+
+  $("#weeklyPromptOutput").value = buildWeeklyPrompt();
 }
 
 function renderKpis() {
@@ -576,6 +620,48 @@ function buildQaResult() {
 
 function renderReview() {
   $("#reasonTags").innerHTML = data.reasons.map((item) => `<span class="tag">${item}</span>`).join("");
+}
+
+function buildWeeklyPrompt() {
+  const projectSummaries = data.projects
+    .map((item) => {
+      const proven = item.topics
+        .filter((topic) => topic.destination === "本周必做")
+        .slice(0, 3)
+        .map((topic) => `- ${topic.title}（${topic.category}，${topic.score}分）`)
+        .join("\n");
+      const learnings = item.learnings.map((learning) => `- ${learning.title}：${learning.body}`).join("\n");
+      return `【客户】${item.name}
+行业/类型：${item.type}
+当前阶段：${item.stage}
+转化目标：${item.goal}
+主推产品：${item.product}
+目标人群：${item.audience}
+表达规则：${item.voice}
+禁区提醒：${item.caution}
+已验证/重点选题：
+${proven || "- 暂无"}
+项目学习记录：
+${learnings}`;
+    })
+    .join("\n\n---\n\n");
+
+  return `请使用“奥拉AI短视频策略系统”的规则，为以下客户生成本周选题更新。
+
+任务要求：
+1. 每个客户输出 15 个候选核心主题。
+2. 分组为：5 个本周必做、5 个下周备选、3 个风险预案、2 个实验主题。
+3. 每条主题必须包含：主题、分类、来源、推荐 IP/平台、目标动作、五维评分、总分、推荐理由、风险提醒。
+4. 不直接生成完整口播/图文文案，先等我确认选题。
+5. 选题必须基于客户已验证风格和项目学习记录，不要回到泛泛行业选题。
+6. CTA 默认弱引导，不要强引流，不要承诺收益、回本、变现。
+
+客户资料：
+
+${projectSummaries}
+
+输出格式：
+先给每个客户一个“本周策略判断”，再给分组选题表。`;
 }
 
 function addLearning() {

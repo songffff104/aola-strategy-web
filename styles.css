@@ -272,7 +272,8 @@ input {
 .two-column,
 .script-grid,
 .qa-grid,
-.topic-layout {
+.topic-layout,
+.weekly-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.7fr);
   gap: 18px;
@@ -352,14 +353,16 @@ input {
 
 .learning-list,
 .topic-list,
-.checklist {
+.checklist,
+.weekly-project-list {
   display: grid;
   gap: 10px;
 }
 
 .learning-item,
 .topic-card,
-.check-item {
+.check-item,
+.weekly-project {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fbfcfa;
@@ -440,6 +443,76 @@ input {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
+}
+
+.weekly-project {
+  padding: 14px;
+}
+
+.weekly-project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.weekly-project h4 {
+  margin: 0;
+  color: var(--strong);
+  font-size: 16px;
+}
+
+.weekly-project p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workflow-steps {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.workflow-steps div {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fbfcfa;
+}
+
+.workflow-steps strong {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--green-2);
+  color: var(--green);
+}
+
+.workflow-steps span {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.stacked {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.weekly-prompt-panel {
+  margin-top: 18px;
+}
+
+.weekly-prompt {
+  min-height: 360px;
 }
 
 .score-form {
@@ -590,7 +663,8 @@ input {
   .two-column,
   .script-grid,
   .qa-grid,
-  .topic-layout {
+  .topic-layout,
+  .weekly-grid {
     grid-template-columns: 1fr;
   }
 

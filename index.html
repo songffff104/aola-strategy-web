@@ -27,6 +27,9 @@
           <button class="nav-item" data-view="topics" title="选题池">
             <span class="nav-icon">◎</span><span>选题池</span>
           </button>
+          <button class="nav-item" data-view="weekly" title="周一更新">
+            <span class="nav-icon">◷</span><span>周一更新</span>
+          </button>
           <button class="nav-item" data-view="script" title="脚本工作台">
             <span class="nav-icon">✎</span><span>脚本工作台</span>
           </button>
@@ -105,6 +108,52 @@
               <div class="score-result" id="scoreResult"></div>
             </aside>
           </div>
+        </section>
+
+        <section id="weekly" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">每周一</p>
+              <h3>客户选题更新工作流</h3>
+            </div>
+            <button class="primary-button" id="copyWeeklyPromptBtn">复制本周选题 Prompt</button>
+          </div>
+
+          <div class="weekly-grid">
+            <article class="panel weekly-main">
+              <div class="panel-header">
+                <h3>更新队列</h3>
+                <span class="status-pill">周选题日</span>
+              </div>
+              <div id="weeklyProjectList" class="weekly-project-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>工作流状态</h3>
+                <span class="status-pill amber" id="weeklyStatusPill">待生成</span>
+              </div>
+              <div class="workflow-steps">
+                <div><strong>1</strong><span>生成每客户 15 个候选主题</span></div>
+                <div><strong>2</strong><span>分组：5 必做 / 5 备选 / 3 预案 / 2 实验</span></div>
+                <div><strong>3</strong><span>你确认选题</span></div>
+                <div><strong>4</strong><span>进入脚本工作台生成口播 / 图文 / 混剪</span></div>
+              </div>
+              <div class="button-row stacked">
+                <button class="secondary-button" data-weekly-status="待确认">标记待确认</button>
+                <button class="secondary-button" data-weekly-status="已确认">标记已确认</button>
+                <button class="secondary-button" data-weekly-status="已生成文案">标记已生成文案</button>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel weekly-prompt-panel">
+            <div class="panel-header">
+              <h3>可复制 Prompt</h3>
+              <span class="status-pill">给 Codex</span>
+            </div>
+            <textarea id="weeklyPromptOutput" class="draft-output weekly-prompt" spellcheck="false"></textarea>
+          </article>
         </section>
 
         <section id="script" class="view">
