@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>奥拉AI短视频策略系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1>奥拉策略系统</h1>
+            <p>短视频代运营工作台</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="projectSelect">当前项目</label>
+        <select id="projectSelect" class="select"></select>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item active" data-view="overview" title="总览">
+            <span class="nav-icon">⌂</span><span>项目总览</span>
+          </button>
+          <button class="nav-item" data-view="topics" title="选题池">
+            <span class="nav-icon">◎</span><span>选题池</span>
+          </button>
+          <button class="nav-item" data-view="script" title="脚本工作台">
+            <span class="nav-icon">✎</span><span>脚本工作台</span>
+          </button>
+          <button class="nav-item" data-view="qa" title="质检与日报">
+            <span class="nav-icon">✓</span><span>质检与日报</span>
+          </button>
+          <button class="nav-item" data-view="review" title="复盘">
+            <span class="nav-icon">↻</span><span>复盘规则</span>
+          </button>
+          <button class="nav-item" data-view="settings" title="数据">
+            <span class="nav-icon">⌘</span><span>数据</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <strong>明天试用建议</strong>
+          <p>让新人先按“选题池 → 脚本 → 质检”跑一条内容，资深只看日报包。</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="projectType">客户项目</p>
+            <h2 id="projectTitle">项目名称</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="exportBtn" title="导出本地数据">⇩</button>
+            <button class="primary-button" id="copyPacketBtn">复制日报包</button>
+          </div>
+        </header>
+
+        <section id="overview" class="view active">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>客户档案</h3>
+                <span class="status-pill" id="stagePill">阶段</span>
+              </div>
+              <div id="profileTable" class="info-grid"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <h3>项目学习记录</h3>
+                <button class="text-button" id="addLearningBtn">新增记录</button>
+              </div>
+              <div id="learningList" class="learning-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="topics" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">周选题日</p>
+              <h3>15 个候选主题筛选</h3>
+            </div>
+            <div class="segmented" id="topicFilter">
+              <button class="active" data-filter="all">全部</button>
+              <button data-filter="本周必做">必做</button>
+              <button data-filter="下周备选">备选</button>
+              <button data-filter="风险预案">预案</button>
+              <button data-filter="实验">实验</button>
+            </div>
+          </div>
+
+          <div class="topic-layout">
+            <div class="topic-list" id="topicList"></div>
+            <aside class="panel score-panel">
+              <div class="panel-header">
+                <h3>选题评分器</h3>
+                <span class="status-pill">100分</span>
+              </div>
+              <div class="score-form" id="scoreForm"></div>
+              <div class="score-result" id="scoreResult"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="script" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">内容生产</p>
+              <h3>口播 / 图文 / 混剪工作台</h3>
+            </div>
+            <button class="primary-button" id="copyScriptBtn">复制当前稿件</button>
+          </div>
+          <div class="script-grid">
+            <article class="panel">
+              <label class="field-label" for="topicSelect">选择核心主题</label>
+              <select id="topicSelect" class="select"></select>
+
+              <label class="field-label" for="scriptType">输出类型</label>
+              <select id="scriptType" class="select">
+                <option value="talking">口播稿</option>
+                <option value="xhs1">小红书图文 1</option>
+                <option value="xhs2">小红书图文 2</option>
+                <option value="remix">营销混剪 brief</option>
+              </select>
+
+              <button class="primary-button wide" id="generateDraftBtn">生成规则化草稿</button>
+              <div class="prompt-box" id="promptBox"></div>
+            </article>
+
+            <article class="panel editor-panel">
+              <div class="panel-header">
+                <h3 id="draftTitle">当前稿件</h3>
+                <span class="status-pill" id="draftMeta">未生成</span>
+              </div>
+              <textarea id="draftOutput" class="draft-output" spellcheck="false"></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section id="qa" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">新人提交前</p>
+              <h3>红黄绿质检</h3>
+            </div>
+            <button class="primary-button" id="copyQaBtn">复制质检结果</button>
+          </div>
+          <div class="qa-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>质检清单</h3>
+                <span class="status-pill" id="qaStatus">待检查</span>
+              </div>
+              <div id="qaChecklist" class="checklist"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <h3>资深审核包</h3>
+                <span class="status-pill">日报</span>
+              </div>
+              <textarea id="dailyPacket" class="draft-output packet" spellcheck="false"></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section id="review" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">发布后</p>
+              <h3>数据回收与归因</h3>
+            </div>
+          </div>
+          <div class="two-column">
+            <article class="panel">
+              <h3>单条数据节点</h3>
+              <div class="timeline">
+                <div><strong>2小时</strong><span>初始推荐、标题封面、违规异常</span></div>
+                <div><strong>24小时</strong><span>播放、互动、完播/停留、评论方向</span></div>
+                <div><strong>72小时</strong><span>长尾表现、私信、加V、咨询动作</span></div>
+                <div><strong>7天</strong><span>最终归档，进入月复盘</span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>归因分类</h3>
+              <div class="tag-cloud" id="reasonTags"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="settings" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">本地数据</p>
+              <h3>导入 / 导出</h3>
+            </div>
+          </div>
+          <div class="two-column">
+            <article class="panel">
+              <h3>使用说明</h3>
+              <p class="muted">
+                这个 MVP 先把数据保存在当前浏览器。明天试用时，每台电脑的数据互不互通；
+                后续 Web 正式版再接数据库和账号权限。
+              </p>
+              <div class="button-row">
+                <button class="secondary-button" id="resetBtn">恢复示例数据</button>
+                <button class="secondary-button" id="downloadBtn">下载 JSON</button>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>导入 JSON</h3>
+              <textarea id="importBox" class="draft-output import-box" spellcheck="false" placeholder="粘贴导出的 JSON"></textarea>
+              <button class="primary-button wide" id="importBtn">导入并刷新</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
